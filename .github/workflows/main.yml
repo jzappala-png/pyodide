@@ -28,7 +28,10 @@ jobs:
       - name: Read the Python version from Makefile.envs
         id: get_python_version
         run: |
-          echo "PYVERSION=$(git grep 'export PYVERSION ?=' Makefile.envs | cut -d' ' -f4)"  >> "$GITHUB_OUTPUT"
+          PYVERSION=$(git grep 'export PYVERSION ?=' Makefile.envs | cut -d' ' -f4)
+          # Convert CPython version format (e.g. 3.15.0b3) to setup-python format (e.g. 3.15.0-beta.3)
+          PYVERSION=$(echo "$PYVERSION" | sed -E 's/a([0-9]+)$/-alpha.\1/; s/b([0-9]+)$/-beta.\1/; s/rc([0-9]+)$/-rc.\1/')
+          echo "PYVERSION=$PYVERSION"  >> "$GITHUB_OUTPUT"
 
   check-docs:
     name: Check documentation
@@ -259,7 +262,7 @@ jobs:
       - uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5 # v4.0.1
         with:
           activate-environment: pyodide-env
-          python-version: "3.15.0a3"
+          python-version: "3.15.0b3"
           channels: conda-forge
           # pin, as a workaround to avoid macOS conda activation bug in 26.3.2-2
           # see https://github.com/conda-incubator/setup-miniconda/issues/501

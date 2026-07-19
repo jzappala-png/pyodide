@@ -259,7 +259,7 @@ jobs:
       - uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5 # v4.0.1
         with:
           activate-environment: pyodide-env
-          python-version: "3.14"
+          python-version: "3.15.0a3"
           channels: conda-forge
           # pin, as a workaround to avoid macOS conda activation bug in 26.3.2-2
           # see https://github.com/conda-incubator/setup-miniconda/issues/501
